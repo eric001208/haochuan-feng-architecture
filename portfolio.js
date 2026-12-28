@@ -393,7 +393,7 @@ const chapters = [
       ['Site','At the park entrance','The path bends around the library. It passes close to the entrance, then opens out toward the narrow end of the triangular block.'],
       ['Reading','Inside the oval','The steps follow the wall around a flat reading floor. Narrow flights cut across them, leading to shelves and small rooms that project into the park.'],
       ['Lower','Below the reading room','Only two short wings extend below the main room. The stair and lift meet between them. The dotted line traces the much larger floor above.']
-    ],1)}
+    ])}
     <section class="spread pair reading">
       ${figure(axon)}
       <div>${note('A seat among the books','Wide steps follow the curve of the room. A reader can sit on one step and reach the books shelved in the next.','Interior')}${figure(interior,'32vw')}</div>
@@ -495,7 +495,8 @@ function route() {
   if(state?.page===location.hash) {
     const essay=main.querySelector('.research');
     if(essay) essay.open=state.open;
-    if(state.floor!==undefined) main.querySelector(`button[data-floor="${state.floor}"]`)?.click();
+    // Bubble always opens with its site plan, including when revisiting from history.
+    if(ref!=='bubble-library' && state.floor!==undefined) main.querySelector(`button[data-floor="${state.floor}"]`)?.click();
     main.querySelectorAll('.views').forEach(group=>{
       const at=state.views?.[group.dataset.first];
       if(at) showView(group,at);
