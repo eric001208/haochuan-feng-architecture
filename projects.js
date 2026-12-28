@@ -103,8 +103,8 @@ const projects = [
     subtitle:'Housing at the Rail Park',
     program:'Housing and Adaptive Reuse',
     term:'Fall 2026', site:'Philadelphia, PA', instructor:'Cameron Wu',
-    lead:'A public stair brings the Rail Park into the courtyard of a converted school.',
-    intro:'The proposal turns the Callowhill Street building shared by Asian Americans United and the Folk Arts–Cultural Treasures Charter School into housing. Two residential wings follow the existing column grid and curve around an oval courtyard.',
+    lead:'A public stair rises where the housing lifts off the ground.',
+    intro:'In this school conversion, a geodesic traces the lower edge of the apartments. Adjusting the radius of the conical corner brings that edge nearly level with the viaduct. The stair links the street, the residential courtyard and the proposed Rail Park extension.',
     section:1,
     images:[
       ['aau-street', 'Renderings', 'Callowhill Street / Looking up', 'Looking up the curved corner of a precast screen against the sky.'],
@@ -158,8 +158,8 @@ const projects = [
     id:'packaging-the-exhibition', title:'Packaging the Exhibition',
     subtitle:'An Extension of the Institute of Contemporary Art',
     program:'Museum Extension', term:'Fall 2024', instructor:'Andrew Holder',
-    lead:'A stair climbs through the gaps between stacked galleries.',
-    intro:'Each gallery occupies a separate box. The boxes stack around the existing core of the ICA, leaving space for stairs and landings. A diagonal cut in the metal enclosure exposes the concrete structure to the street.',
+    lead:'A packaging study becomes a way to stack galleries.',
+    intro:'In Stacked & Packed, a strip locks boxes together and doubles as a floor. At the ICA, each gallery is a box in a stack around the existing core. Landings and bridges act as interlocking pieces, leading visitors from narrow passages into tall galleries.',
     section:4,
     images:[
       ['ica-street', 'Renderings', 'Street corner', 'A diagonal opening in the metal cladding reveals the structure of the ICA extension.'],
@@ -180,8 +180,8 @@ const projects = [
     id:'bubble-library', title:'Bubble Library',
     subtitle:'A Library for the Neighborhood',
     program:'Public Library', term:'Spring 2026', instructor:'AMAA',
-    lead:'A curved reading room leaves space for a neighborhood park.',
-    intro:'The library gathers stacks, study spaces and stepped seating inside an oval wall. A few rectangular rooms project beyond it. Their windows give readers a view across the park or a glimpse of sky.',
+    lead:'The library returns open ground to the neighborhood as a park.',
+    intro:'At the heart of the park, an oval wall encloses a public living room. A few small openings frame trees and sky. Sitting on the broad steps among other readers, you can feel a world away from the street.',
     section:9,
     images:[
       ['library-entrance', 'Renderings', 'Park entrance', 'A visitor approaches the curved library wall beneath a projecting window.'],

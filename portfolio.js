@@ -337,7 +337,7 @@ const chapters = [
       <div>${note('Around the corner','The kitchen still has a straight wall behind it. At the other end of the room, the table and chairs turn toward the curved glass.','Apartment','B')}${figure(unitB,'39vw')}</div>
     </section>
     <section class="spread cut-pair">
-      <div>${note('The rising edge','On the unfolded facade, the lower edge of the housing is a straight line. As the wall wraps around a conical corner, that edge rises above the stair.','Section','B')}${figure(cutB,'62vw')}</div>
+      <div>${note('The rising edge','A straight line on the unfolded wall rises as it wraps around the cone. Changing the radius from 15 to 27 ft lifts the west end from 11.7 to 21.8 ft.','Section','B')}${figure(cutB,'62vw')}</div>
       <div>${note('Across the viaduct','The deck of the viaduct runs past the lower apartments. Above it, the outer edge of the screen leans away from the park as the floors rise.','Section','C')}${figure(cutC,'62vw')}</div>
     </section>
     <section class="spread panel-study">
