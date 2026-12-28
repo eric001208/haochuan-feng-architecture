@@ -60,6 +60,7 @@ const dimensions = {
   'library-section': [8100, 2700, 2304],
   'library-elevation': [7600, 2534, 2304],
   'library-street': [7200, 3600, 2304],
+  'library-model': [4284, 4896, 1920],
   'fantova-map': [6107, 5033, 2304],
   'fantova-village': [8024, 5506, 2304],
   'fantova-geometry': [4397, 1951, 2304],
@@ -194,7 +195,8 @@ const projects = [
       ['library-reading', 'Renderings', 'Reading room', 'Readers sit on the timber steps between bookshelves in the library.'],
       ['library-section', 'Drawings', 'Section', 'Section through the park, the reading room and its stepped shelving.'],
       ['library-elevation', 'Drawings', 'Park elevation', 'Projecting rooms break the parallel lines of the curved library wall.'],
-      ['library-street', 'Drawings', 'Street elevation', 'The library follows the incline of the street beside a neighboring house.']
+      ['library-street', 'Drawings', 'Street elevation', 'The library follows the incline of the street beside a neighboring house.'],
+      ['library-model', 'Models', 'Site model / Library and rowhouses', 'White rooms project from the oval library toward two rows of houses along the triangular park.']
     ]
   },
   {

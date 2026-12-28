@@ -82,6 +82,8 @@
 .print-frame { display:block; position:relative; overflow:hidden; width:100% }
 .archive[data-filter="All"] .print-frame { height:100%; width:auto; min-height:0 }
 @media(min-width:761px){
+  .library-site figure,.archive[data-filter="Models"] [data-project="bubble-library"] .image-row figure { max-width:calc(max(520px,78svh) * var(--ratio)); margin-inline:auto }
+  .library-site figcaption { justify-content:flex-end }
   .outer-inner { grid-template-columns:.9986fr 1fr }
   .interiors { grid-template-columns:.971fr 1fr }
 }
@@ -111,7 +113,7 @@
 .image-row figure:has(.fantova-section,.fantova-cover,.house-section-long,.house-section-short) { max-width:100% }
 .archive[data-filter] .shelf .sequenced .image-row figure .enlarge { aspect-ratio:auto }
 .archive[data-filter] .shelf .sequenced .image-row figure img { position:static; height:auto; transform:none }
-.archive[data-filter="All"] .plates [data-medium="Drawings"] img,.archive[data-filter="All"] .plates .enlarge .fantova-cover { object-fit:contain }
+.archive[data-filter="All"] .plates [data-medium="Drawings"] img,.archive[data-filter="All"] .plates .enlarge :is(.fantova-cover,.library-model) { object-fit:contain }
 @media(max-width:760px) {
   .archive[data-filter] .shelf .plates.sequenced { gap:28px }
   .sequenced .image-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 3vw; align-items:end }

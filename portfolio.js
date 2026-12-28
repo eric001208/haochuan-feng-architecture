@@ -144,7 +144,7 @@ function projectIndex() {
 const filters = ['All','Drawings','Models','Renderings','Photographs'];
 // Each row shares a photographic baseline while retaining the entire frame.
 const archiveRows = {
-  Models:[[3,2,2],[1,4,4,2],[3],null,[2],[2,2]],
+  Models:[[3,2,2],[1,4,4,2],[3],[1],[2],[2,2]],
   Renderings:[[3,2],null,[3],[2],[3],null,[2]],
   Drawings:[null,null,[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
 };
@@ -384,7 +384,7 @@ const chapters = [
         <div class="details">${figure(corner,'15vw')}${figure(landing,'15vw')}</div></div>
       ${figure(model,'62vw')}
     </section>`,
-  ([,inside,outside,form,site,reading,lower,axon,interior,section,elevation,street])=>`
+  ([,inside,outside,form,site,reading,lower,axon,interior,section,elevation,street,model])=>`
     <section class="spread collages">
       <div class="paired-views">${figure(inside,'30vw')}${figure(outside,'61vw')}</div>
       <div class="study-text">${note('Drawing the edge','In the first collage, an opening in a dark room frames two readers. From the park, the same curve makes a pocket of shade along the path.','Early studies')}${figure(form,'58vw')}</div>
@@ -400,6 +400,9 @@ const chapters = [
     </section>
     <section class="spread wide library-cuts">${rule}${figure(section,'93vw')}
       <div class="paired-views">${figure(elevation)}${figure(street)}</div>
+    </section>
+    <section class="spread wide library-site" aria-label="Site model">
+      ${rule}${figure(model,'min(93vw, max(455px, 68.25svh))')}
     </section>`,
   ([,map,geometry,structure,plan,section,model,terrace,pool,cover])=>`
     <section class="spread village-study" aria-label="La Puebla de Fantova">
