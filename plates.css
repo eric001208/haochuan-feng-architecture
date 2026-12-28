@@ -22,6 +22,10 @@
   min-height:44px; border-bottom:1px solid; padding-bottom:.1em }
 .footer-about:hover,.home-contact a:first-of-type:hover { text-decoration:underline; text-underline-offset:.23em }
 /* Read the drawing in the same frame at every level. */
+/* Only the far curb enters the bottom right. Keep the parked cars and scale intact. */
+img[src*="assets/aau-plan-"] {
+  clip-path:polygon(-5% -5%,105% -5%,105% 98.34%,64% 99.36%,59% 99.64%,-5% 101.24%);
+}
 .annotated { display:grid; grid-template-columns:minmax(0,29%) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:var(--gap) }
 .annotated .floor-head { display:block; margin:0 }
 .annotated .floor-head h2 { margin:clamp(23px,2vw,40px) 0 .7em }

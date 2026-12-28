@@ -401,12 +401,10 @@ const chapters = [
     <section class="spread wide library-cuts">${rule}${figure(section,'93vw')}
       <div class="paired-views">${figure(elevation)}${figure(street)}</div>
     </section>`,
-  ([,map,village,geometry,structure,plan,section,model,terrace,pool,cover])=>`
+  ([,map,geometry,structure,plan,section,model,terrace,pool,cover])=>`
     <section class="spread village-study" aria-label="La Puebla de Fantova">
       ${note('At the village edge','The retreat sits just beyond the last houses of La Puebla de Fantova. A path from the village slips between the two canopies and leads down to the court.','Site')}
-      <div class="map-pair">
-        ${figure(map,'42vw')}${figure(village,'50vw')}
-      </div>
+      ${figure(map,'61vw')}
     </section>
     <section class="spread fold-study" aria-label="Form and canopy diagrams">
       <div>

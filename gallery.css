@@ -60,23 +60,19 @@
 
 /* Fantova. Map and axonometric, then the folded unit and its assembly. */
 .village-study .note,.fold-study .note,.court-study .note { display:block }
-.village-study .note > div { display:grid; grid-template-columns:24% 1fr 1.12fr; gap:3.6vw; align-items:baseline }
-.village-study .note p { margin:0 }
-.map-pair,.fold-study,.court-study { display:grid; align-items:center; gap:var(--gap) }
-.map-pair { grid-template-columns:minmax(0,1fr) minmax(0,1.199fr); margin-top:clamp(34px,4.25vw,88px); gap:3.6vw; align-items:end }
+.village-study,.fold-study,.court-study { display:grid; align-items:center; gap:var(--gap) }
 .fold-study { grid-template-columns:minmax(0,.86fr) minmax(0,1fr); align-items:end }
 .fold-study .note { margin-bottom:clamp(24px,2.3vw,54px) }
 .fold-study > div { display:flex; flex-direction:column; align-self:stretch; justify-content:space-between }
 .fold-study .note p { max-width:41ch }
-.court-study { grid-template-columns:minmax(0,29%) minmax(0,1fr) }
-.court-study .note { align-self:start; margin-top:7vw }
+.village-study,.court-study { grid-template-columns:minmax(0,29%) minmax(0,1fr) }
+.village-study .note,.court-study .note { align-self:start; margin-top:7vw }
 .court-study figure + figure { margin-top:clamp(42px,4vw,90px) }
 .terrain figcaption { justify-content:flex-end }
 @media(min-width:761px) and (max-width:980px) {
   .joint-row { grid-template-columns:28% repeat(3,minmax(0,1fr)); gap:1.2vw }
   .joint-row .note p { font-size:14px; margin-top:.8em }
   .joint-row .micro { margin-bottom:.7em }
-  .village-study .note > div { grid-template-columns:16% 1fr 1.3fr }
 }
 .arlington-library .facing > .views { margin-bottom:-18px }
 .collages .paired-views { display:grid; grid-template-columns:1fr 2fr; gap:1vw }
@@ -100,10 +96,8 @@
   .joint-row h2 { font-size:25px }
   .joint-row .caption { font-size:clamp(9px,2.25vw,11px); letter-spacing:.04em; text-align:center }
   .joint-row figure { align-self:start }
-  .village-study .note > div { display:block }
-  .village-study .note p { margin-top:15px }
-  .court-study,.fold-study,.map-pair { grid-template-columns:minmax(0,1fr); gap:36px }
-  .court-study .note { margin:0 }
+  .court-study,.fold-study,.village-study { grid-template-columns:minmax(0,1fr); gap:36px }
+  .village-study .note,.court-study .note { margin:0 }
   .terrain figcaption { justify-content:flex-start }
   .collages .study-text,.collages .paired-views,.library-cuts .paired-views { grid-template-columns:minmax(0,1fr); gap:34px }
   .collages figure:has(.library-inside) { width:80%; margin-inline:auto }

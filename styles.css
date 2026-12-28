@@ -87,7 +87,7 @@ body[data-mode="works"] {
   .showcase:has([data-id="stacked-and-packed"]) { min-height:calc(max(var(--frame), 35vw) + var(--capt)) }
 }
 .hero img.library-entrance { object-position:50% 60% }
-.hero img.fantova-court { object-position:50% 46% }
+.hero img.fantova-village { object-position:71% 48% }
 .hero img.ica-street { object-position:50% 27% }
 .feature[data-id="packaging-the-exhibition"] .eyebrow { margin-bottom:clamp(22px,3.1svh,50px) }
 .feature[data-id="packaging-the-exhibition"] .teaser { margin-top:clamp(18px,2.6svh,48px) }
@@ -142,7 +142,7 @@ figcaption { display:flex; margin-top:12px }
 .opening > figure { grid-area:1/2/4/3; align-self:center; justify-self:end; width:100% }
 .opening figcaption { justify-content:flex-end }
 .packaging-the-exhibition .opening figure { width:min(100%,max(420px,60svh)); margin-right:8% }
-.fantova-nexus .opening figure { width:min(100%,max(520px,80svh)) }
+.fantova-nexus .opening figure { width:min(100%,max(660px,111svh)) }
 .metadata { grid-area:3/1; align-self:end; display:grid; grid-template-columns:1.35fr 1fr; gap:1.1em; margin-bottom:1.55em; font-size:clamp(14px,1.02vw,19px) }
 .metadata .rule { grid-column:1/-1 }
 .metadata dd { margin-top:.75em; line-height:1.4; letter-spacing:-.015em }
