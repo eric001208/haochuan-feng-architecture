@@ -194,7 +194,6 @@ figcaption { display:flex; margin-top:12px }
 .details { margin-top:5vw }
 .details img { aspect-ratio:1; object-fit:cover }
 .details .ica-corner { object-position:68% center }
-.details .ica-landings { transform:scale(1.83); transform-origin:69% 65% }
 .reading { align-items:end }
 .reading > div { display:grid; grid-template-columns:1fr 2fr; gap:1.8vw }
 .reading > div img { aspect-ratio:1; object-fit:cover; object-position:50% 65% }

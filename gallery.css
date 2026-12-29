@@ -113,7 +113,7 @@
 .image-row figure:has(.fantova-section,.fantova-cover,.house-section-long,.house-section-short) { max-width:100% }
 .archive[data-filter] .shelf .sequenced .image-row figure .enlarge { aspect-ratio:auto }
 .archive[data-filter] .shelf .sequenced .image-row figure img { position:static; height:auto; transform:none }
-.archive[data-filter="All"] .plates [data-medium="Drawings"] img,.archive[data-filter="All"] .plates .enlarge :is(.fantova-cover,.library-model) { object-fit:contain }
+.archive[data-filter="All"] .plates [data-medium="Drawings"] img,.archive[data-filter="All"] .plates .enlarge :is(.fantova-cover,.library-model,.ica-model,.ica-landings) { object-fit:contain }
 @media(max-width:760px) {
   .archive[data-filter] .shelf .plates.sequenced { gap:28px }
   .sequenced .image-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 3vw; align-items:end }

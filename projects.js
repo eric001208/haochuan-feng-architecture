@@ -46,8 +46,8 @@ const dimensions = {
   'ica-plan-02': [4800, 4800, 2304],
   'ica-plan-09': [4800, 4800, 2304],
   'ica-corner': [3000, 2000, 1920],
-  'ica-landings': [3000, 2142, 1920],
-  'ica-model': [3000, 2143, 1920],
+  'ica-landings': [1620, 1620, 1200],
+  'ica-model': [1536, 1024, 1360],
   'library-entrance': [1536, 994, 1536],
   'library-inside': [2550, 3300, 2304],
   'library-outside': [5100, 3300, 2304],
@@ -171,8 +171,8 @@ const projects = [
       ['ica-plan-02', 'Drawings', 'Floor plan 02 / Through four galleries', 'The second-floor route passes through four enclosed galleries.'],
       ['ica-plan-09', 'Drawings', 'Floor plan 09 / Around one gallery', 'On the ninth floor, the stair wraps around a single gallery.'],
       ['ica-corner', 'Models', 'Street corner / 1:96', 'Street view of the assembled white museum model against black.'],
-      ['ica-landings', 'Models', 'Stair and landings / 1:96', 'Detail of exposed flights and landings in the physical model.'],
-      ['ica-model', 'Models', 'Physical model / Cutaway / 1:96', 'Two halves of the model open to reveal the stairs and landings beside the galleries.']
+      ['ica-landings', 'Models', 'Stair and landings / 1:96', 'A narrow window follows the slope of the stair above two exposed flights and their landings.'],
+      ['ica-model', 'Models', 'Physical model / Cutaway / 1:96', 'A hand lifts away the windowed outer wall to reveal the stairs and landings beside the galleries.']
     ]
   },
   {
