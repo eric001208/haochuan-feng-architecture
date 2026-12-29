@@ -157,7 +157,7 @@ figcaption { display:flex; margin-top:12px }
 .levels > button:not(.enlarge)::before { content:""; width:2.05vw; height:5px; background:linear-gradient(currentColor 0 0) left center/100% 1px no-repeat; border-left:1px solid }
 .levels > button:not(.enlarge):hover { text-decoration:underline; text-underline-offset:.25em }
 .levels [data-view="aau-plan-08"] { top:33.16% }
-.levels [data-view="aau-plan-02"] { top:82.56% }
+.levels [data-view="aau-plan-01"] { top:95.64% }
 .cut figcaption,.plan figcaption,.bedroom figcaption { align-items:baseline; justify-content:space-between }
 .cut figcaption { justify-content:end }
 .scale { display:flex; justify-content:space-between; position:relative; font-size:clamp(8px,.61vw,12px); color:var(--gray); flex:none; width:19.6541%; padding-bottom:6px; border-bottom:1px solid var(--ink); white-space:nowrap }
@@ -383,3 +383,17 @@ footer a,footer button { display:flex; align-items:center; gap:.85em; min-height
   *,*::before,*::after { transition:none!important; animation:none!important }
 }
 
+
+/* Measured drawing scales. Keep the axis and tick labels aligned on narrow screens. */
+.project figure:has(.scale) figcaption {display:flex; align-items:baseline; justify-content:space-between; gap:1em}
+.project .cut figcaption:has(.scale) {justify-content:flex-end}
+.project .section-study > figure:has(.ica-sections) figcaption {display:flex; width:88%; margin-inline:auto}
+.project .scale {align-self:center; container-type:inline-size}
+.project .scale span {white-space:nowrap}
+@container (width < 88px) {
+  .project .scale span:is(:nth-child(2),:nth-child(3)) {color:transparent}
+}
+@media (max-width:760px) {
+  .project .section-study > figure:has(.ica-sections) figcaption {width:100%}
+  .levels > button:not(.enlarge) {min-height:26px}
+}

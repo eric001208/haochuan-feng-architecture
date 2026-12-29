@@ -1,10 +1,10 @@
 // Built from research/*/website.json with node work/build-research.cjs
 const essays = {
   "aau-callowhill": {
-    "title": "A Walk at Window Height",
+    "title": "A line above Callowhill Street",
     "paragraphs": [
-      "On Callowhill Street, a stair between 11th and 12th Streets leads up to the Rail Park. Farther east, the old rail viaduct bends past the school that Asian Americans United helped found. The studio proposal extends the park path around this bend, bringing walkers nearly level with the second-floor windows. Along one side of the courtyard, the public steps fan out between columns. Across the court, apartment doors open off an interior corridor.",
-      "The window layout follows both the gaps between the angled precast concrete panels and the partitions inside the apartments. In the bedroom study, the sill of the larger window drops three inches to desk height. The plywood desktop extends into the opening, level with the top of the paneling on both side walls. From the chair, a glance to the left takes in the branches outside. A smaller window high on the right frames the sky."
+      "The proposed Rail Park extension runs nearly 24 feet above Callowhill Street, beside the school that Asian Americans United helped found. In the model, widening the base of the cone from a radius of 15 feet to 27 feet lifts the west end of the geodesic from 11.7 to 21.8 feet. The opening makes room for the public stair.",
+      "The gaps between angled precast panels and the partitions inside the apartments set the positions of the punched windows. Each frames a different part of Philadelphia. In one bedroom, branches fill the larger opening. A smaller window above and to the right frames a patch of sky."
     ],
     "sources": [
       {
@@ -16,7 +16,7 @@ const essays = {
         "url": "https://www.aaunited.org/timeline-2"
       },
       {
-        "label": "The Rail Park · The Viaduct",
+        "label": "The Rail Park · Proposed extension",
         "url": "https://www.therailpark.org/vision/"
       }
     ]
@@ -37,8 +37,8 @@ const essays = {
   "packaging-the-exhibition": {
     "title": "The View from the Landing",
     "paragraphs": [
-      "At the corner of 36th and Sansom Streets in Philadelphia, the Institute of Contemporary Art has used its ramp as a gallery. In 2021, visitors on the ramp and passersby on the sidewalk could see an installation by Na Kim from opposite sides of the glass. This studio proposal turns the view inward. How much of the route to the next gallery can you see from a landing?",
-      "An early study used interlocking pieces to hold a tape measure in its box. In Stacked & Packed, the stair model that followed, a horizontal strip locks boxes together and doubles as a floor. A landing in the museum model echoes that strip, giving the stair room to turn beside a gallery wall. In the eighth-floor view, daylight picks out the steps beyond a low wall. You see the next flight before you see the room it serves."
+      "At the corner of 36th and Sansom Streets in Philadelphia, the Institute of Contemporary Art has used its ramp as a gallery. In 2021, visitors on the ramp and passersby on the sidewalk could see an installation by Na Kim from opposite sides of the glass. In this studio proposal, visitors see the same work from two different heights.",
+      "An early study used interlocking pieces to hold a tape measure in its box. In the stair model that followed, one of those pieces became a floor. In the museum model, a landing projects from the gallery wall in much the same way. At the eighth-floor turn, daylight picks out the next flight beyond a low wall."
     ],
     "sources": [
       {
@@ -58,8 +58,8 @@ const essays = {
   "bubble-library": {
     "title": "Two Sides of the Curve",
     "paragraphs": [
-      "On a triangular block in the Cobbs Creek neighborhood of West Philadelphia, the park path follows the curve of the library. A short wall slopes up to the door. A visitor approaching on foot can see the underside of the projecting window and branches reflected in the glass. From here the rowhouses beyond the trees are easier to see than the readers just inside.",
-      "The inner curve offers two ways to browse. Narrow stairs cross the broad tiers to reach tall shelves where a standing reader can scan several rows at once. A single row of books fits into the face of each tier, just beneath the timber tread. A seated reader can turn sideways to follow the spines, then turn back to face the room."
+      "On a triangular block in the Cobbs Creek neighborhood of West Philadelphia, the park path follows the curve of the library. A short wall slopes up to the door. A projecting window catches the reflection of a tree. From the path, the rowhouses beyond the trees are easier to see than the readers just inside.",
+      "Inside, narrow stairs cross the broad tiers to reach the tall shelves. A single row of books fits into the face of each tier, just beneath the timber tread. A reader can sit on a step, turn sideways to choose a book and settle back to read by the light from the few openings above."
     ],
     "sources": [
       {

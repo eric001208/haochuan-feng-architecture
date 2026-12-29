@@ -56,7 +56,6 @@ const dimensions = {
   'library-plan': [5600, 3734, 2304],
   'library-plan-lower': [5400, 3600, 2304],
   'library-axon': [10800, 7200, 2304],
-  'library-reading': [1103, 1426, 1103],
   'library-section': [8100, 2700, 2304],
   'library-elevation': [7600, 2534, 2304],
   'library-street': [7200, 3600, 2304],
@@ -103,33 +102,33 @@ const projects = [
     subtitle:'Housing at the Rail Park',
     program:'Housing and Adaptive Reuse',
     term:'Fall 2026', site:'Philadelphia, PA', instructor:'Cameron Wu',
-    lead:'A public stair rises where the housing lifts off the ground.',
-    intro:'In this school conversion, a geodesic traces the lower edge of the apartments. Adjusting the radius of the conical corner brings that edge nearly level with the viaduct. The stair links the street, the residential courtyard and the proposed Rail Park extension.',
+    lead:'A straight line opens the ground floor to the Rail Park.',
+    intro:'In converting the school on Callowhill Street into housing, I began with half a cone. I unrolled it together with the walls on either side. I drew a straight line between the two edges. When I rolled the sheet back into shape, the line became a geodesic along the lower edge of the housing. Widening the base of the cone lifts this edge and opens the ground floor to the street.',
     section:1,
     images:[
       ['aau-street', 'Renderings', 'Callowhill Street / Looking up', 'Looking up the curved corner of a precast screen against the sky.'],
-      ['aau-section-a', 'Drawings', 'Section A / From street to park', 'Long section through the courtyard stair, the apartments and the raised viaduct.'],
-      ['aau-site', 'Models', 'Site model', 'A white model of the building set between the surrounding blocks and the viaduct.'],
-      ['aau-viaduct', 'Models', 'Site model / Along the viaduct', 'Seen from above, the planted viaduct bends past the two wings of the housing.'],
-      ['aau-profile', 'Models', 'Site model / Across the park', 'A low view along the viaduct picks out the gap between the two wings.'],
+      ['aau-section-a', 'Drawings', 'Section A / Up to the Rail Park', 'Long section through the courtyard stair, the apartments and the proposed Rail Park extension.'],
+      ['aau-site', 'Models', 'Site model / 1:384', 'A white model of the housing between the surrounding blocks and the proposed Rail Park extension.'],
+      ['aau-viaduct', 'Models', 'Site model / Along the Rail Park / 1:384', 'Seen from above, the Rail Park curves past the two wings of the housing.'],
+      ['aau-profile', 'Models', 'Site model / Across the Rail Park / 1:384', 'A low view along the Rail Park reveals the opening between the two wings.'],
       ['aau-park', 'Renderings', 'Rail Park / The approach', 'A curving path through tall grasses leads toward the rounded corner of the housing at the Rail Park.'],
       ['aau-court', 'Renderings', 'Courtyard / Looking up', 'From the court the concrete panels turn inward around an opening to the sky.'],
-      ['aau-plan-01', 'Drawings', 'Floor plan 01 / Food court', 'Food counters turn around the open court on the street level.'],
-      ['aau-plan-02', 'Drawings', 'Floor plan 02 / Park connection', 'Second-floor plan of the fan-shaped stair and oval court.'],
-      ['aau-plan-03', 'Drawings', 'Floor plan 03 / Shared rooms', 'Tables, sofas and a long shared room line the third floor beside the court.'],
-      ['aau-plan-08', 'Drawings', 'Floor plan 08 / Upper apartments', 'Eighth-floor plan of the apartments wrapping the courtyard.'],
-      ['aau-common', 'Renderings', 'Community room / Reading corner', 'Children sit on rugs in front of the low windows. A deep upholstered seat fits into the wall of shelves.'],
-      ['aau-bedroom', 'Renderings', 'Bedroom / Built-in desk', 'Daylight reaches a timber desk through an opening in the screen.'],
+      ['aau-plan-01', 'Drawings', 'Floor plan 01 / Street entrance', 'The ground-floor entrance opens onto the courtyard, the residential lobby and the stair to the Rail Park.'],
+      ['aau-plan-08', 'Drawings', 'Floor plan 08 / Above the stair', 'The eighth-floor apartments span the entrance and turn around the courtyard.'],
+      ['aau-plan-02', 'Drawings', 'Floor plan 02 / Apartments', 'Second-floor apartments face the broad stair across the oval courtyard.'],
+      ['aau-plan-03', 'Drawings', 'Floor plan 03 / Community room', 'The stair curves around the court toward the third-floor community room.'],
+      ['aau-common', 'Renderings', 'Community room / Punched windows', 'Windows at different heights frame the courtyard and the trees beyond it.'],
+      ['aau-bedroom', 'Renderings', 'Bedroom / Two windows', 'A larger window frames sunlit branches. A smaller opening above it to the right frames the sky.'],
       ['aau-unit-a', 'Drawings', 'Apartment A / Straight bay', 'The kitchen and living room run alongside the bedroom in a rectangular apartment.'],
-      ['aau-unit-b', 'Drawings', 'Apartment B / Curved corner', 'A round dining table sits beside the curved windows of the end apartment.'],
-      ['aau-section-b', 'Drawings', 'Section B / Courtyard, stair and food court', 'Cross section through the rising edge of the housing above the public stair.'],
-      ['aau-section-c', 'Drawings', 'Section C / Apartments and viaduct', 'Stacked apartments face the viaduct across the sloping edge of the screen.'],
+      ['aau-unit-b', 'Drawings', 'Apartment B / Curved corner', 'The living room follows the rounded corner of the end apartment.'],
+      ['aau-section-b', 'Drawings', 'Section B / Courtyard, stair and food court', 'A continuous screen curves around the stacked apartments above the public stair.'],
+      ['aau-section-c', 'Drawings', 'Section C / Apartments and the Rail Park', 'Stacked apartments follow the profile of the outer screen facing the Rail Park.'],
       ['aau-wall', 'Drawings', 'Wall section / Roof and facade', 'A wall section and key elevation locate the precast panels at the roof and eighth floor.'],
       ['aau-detail', 'Drawings', 'Panel tie / Section and plan', 'Two enlarged drawings show the channel, threaded rod and plate behind a precast panel.'],
-      ['aau-landing', 'Models', 'Physical model / 1:96', 'View from the park path toward the courtyard and its two curved wings.'],
-      ['aau-columns', 'Models', 'Physical model / The viaduct', 'The park deck rises on narrow piers in front of the curved screen.'],
-      ['aau-undercroft', 'Models', 'Physical model / At street level', 'The screen steps up to reveal a row of columns and the space beneath the apartments.'],
-      ['aau-entry', 'Models', 'Physical model / Court entrance', 'Small figures stand at the foot of the stair, between a tree and the curved facade.'],
+      ['aau-landing', 'Models', 'Physical model / 1:96', 'View from the Rail Park toward the courtyard between the two curved wings.'],
+      ['aau-columns', 'Models', 'Physical model / From the Rail Park / 1:96', 'The Rail Park rests on narrow piers in front of the curved screen.'],
+      ['aau-undercroft', 'Models', 'Physical model / At street level / 1:96', 'The screen steps up to reveal a row of columns and the space beneath the apartments.'],
+      ['aau-entry', 'Models', 'Physical model / Court entrance / 1:96', 'Small figures stand at the foot of the stair, between a tree and the curved facade.'],
       ['aau-nolli', 'Drawings', 'Nolli plan / Callowhill', 'A figure-ground plan locates the open court within the blocks of Callowhill.']
     ]
   },
@@ -141,47 +140,47 @@ const projects = [
     intro:'An early study used interlocking pieces to hold a tape measure in its box. As the package is opened and disassembled, its structure becomes a spatial mechanism.',
     section:4,
     images:[
-      ['charcoal-stair','Models','Stair study / Physical model','The lower edge of a white enclosure steps up to expose two flights and a landing.'],
-      ['charcoal-case','Models','01 / Container','The measuring tape runs across the face of the closed container.'],
-      ['charcoal-pull','Models','02 / Pull','A hand pulls the strip to the left.'],
-      ['charcoal-open','Models','03 / Open','The front of the container swings to the right.'],
-      ['charcoal-shell','Models','04 / Outer shell','The folded shell rests beside the inner assembly.'],
-      ['charcoal-lift','Models','05 / Lift','A hand lifts the small cap from the top of the assembly.'],
-      ['charcoal-unfold','Models','06 / Unfold','The long sides of the support begin to fold away from the centre.'],
-      ['charcoal-separate','Models','07 / Separate','The upper assembly lifts clear of the tape measure in its base.'],
-      ['charcoal-supports','Models','08 / Upper and lower supports','The two halves stand side by side with the tape measure exposed.'],
-      ['charcoal-left','Models','Section model / First half','The opened model exposes the upper flight of stairs at the left and the depth of the landings.'],
-      ['charcoal-right','Models','Section model / Second half','A straight run of steps rises from the lower edge of the opposite half of the model.']
+      ['charcoal-stair','Models','Stair study / Physical model / 1:48','The lower edge of a white enclosure steps up to expose two flights and a landing.'],
+      ['charcoal-case','Models','01 / Container / 1:1','The measuring tape runs across the face of the closed container.'],
+      ['charcoal-pull','Models','02 / Pull / 1:1','A hand pulls the strip to the left.'],
+      ['charcoal-open','Models','03 / Open / 1:1','The front of the container swings to the right.'],
+      ['charcoal-shell','Models','04 / Outer shell / 1:1','The folded shell rests beside the inner assembly.'],
+      ['charcoal-lift','Models','05 / Lift / 1:1','A hand lifts the small cap from the top of the assembly.'],
+      ['charcoal-unfold','Models','06 / Unfold / 1:1','The long sides of the support begin to fold away from the centre.'],
+      ['charcoal-separate','Models','07 / Separate / 1:1','The upper assembly lifts clear of the tape measure in its base.'],
+      ['charcoal-supports','Models','08 / Upper and lower supports / 1:1','The two halves stand side by side with the tape measure exposed.'],
+      ['charcoal-left','Models','Section model / First half / 1:48','The opened model exposes the upper flight of stairs at the left and the depth of the landings.'],
+      ['charcoal-right','Models','Section model / Second half / 1:48','A straight run of steps rises from the lower edge of the opposite half of the model.']
     ]
   },
   {
     id:'packaging-the-exhibition', title:'Packaging the Exhibition',
     subtitle:'An Extension of the Institute of Contemporary Art',
     program:'Museum Extension', term:'Fall 2024', instructor:'Andrew Holder',
-    lead:'A packaging study becomes a way to stack galleries.',
-    intro:'In Stacked & Packed, a strip locks boxes together and doubles as a floor. At the ICA, each gallery is a box in a stack around the existing core. Landings and bridges act as interlocking pieces, leading visitors from narrow passages into tall galleries.',
+    lead:'A locking strip becomes a route through the galleries.',
+    intro:'In Stacked & Packed, a strip locks boxes together and doubles as a floor. At the ICA, each box holds an exhibition. Stairs, landings and bridges take the place of the strip, linking the boxes around the existing core. A visitor might step back from a painting or walk around a sculpture. What else comes into view one flight up?',
     section:4,
     images:[
       ['ica-street', 'Renderings', 'Street corner', 'A diagonal opening in the metal cladding reveals the structure of the ICA extension.'],
       ['ica-core', 'Drawings', 'Museum / Existing core', 'The existing core and the circulation path at ground level are isolated in an axonometric drawing.'],
-      ['ica-stack', 'Drawings', 'Museum / Stacked rooms', 'The stacked rooms of the museum surround a new vertical structure.'],
-      ['ica-joints','Drawings','Museum / Enclosure and joints','Red lines follow the flights and landings of the museum proposal within its enclosure.'],
+      ['ica-stack', 'Drawings', 'Museum / Stacked galleries', 'Gallery boxes stack around the existing core of the ICA.'],
+      ['ica-joints','Drawings','Museum / Stair and skin', 'Red lines trace the route between galleries inside the enclosure.'],
       ['ica-sections', 'Drawings', 'Sections A and B', 'Two sections trace stairs and bridges between stacked galleries.'],
       ['ica-stair', 'Renderings', 'Eighth-floor stair', 'A flight of stairs rising between a timber wall and a tall gallery.'],
-      ['ica-atrium', 'Renderings', 'Looking up', 'Looking up through the tall daylight opening between the galleries.'],
-      ['ica-plan-02', 'Drawings', 'Floor plan 02 / Around the core', 'Second-floor plan with stairs along the two outer walls.'],
-      ['ica-plan-09', 'Drawings', 'Floor plan 09 / At the upper gallery', 'Ninth-floor plan with facing stairs and a terrace.'],
-      ['ica-corner', 'Models', 'Street corner', 'Street view of the assembled white museum model against black.'],
-      ['ica-landings', 'Models', 'Stair and landings', 'Detail of exposed flights and landings in the physical model.'],
-      ['ica-model', 'Models', 'Physical model / Open section', 'Two halves of the model opened to show the galleries and stairs.']
+      ['ica-atrium', 'Renderings', 'Looking up / The bridge', 'A view up through the opening between galleries to the bridge overhead.'],
+      ['ica-plan-02', 'Drawings', 'Floor plan 02 / Through four galleries', 'The second-floor route passes through four enclosed galleries.'],
+      ['ica-plan-09', 'Drawings', 'Floor plan 09 / Around one gallery', 'On the ninth floor, the stair wraps around a single gallery.'],
+      ['ica-corner', 'Models', 'Street corner / 1:96', 'Street view of the assembled white museum model against black.'],
+      ['ica-landings', 'Models', 'Stair and landings / 1:96', 'Detail of exposed flights and landings in the physical model.'],
+      ['ica-model', 'Models', 'Physical model / Cutaway / 1:96', 'Two halves of the model open to reveal the stairs and landings beside the galleries.']
     ]
   },
   {
     id:'bubble-library', title:'Bubble Library',
     subtitle:'A Library for the Neighborhood',
     program:'Public Library', term:'Spring 2026', instructor:'AMAA',
-    lead:'The library returns open ground to the neighborhood as a park.',
-    intro:'At the heart of the park, an oval wall encloses a public living room. A few small openings frame trees and sky. Sitting on the broad steps among other readers, you can feel a world away from the street.',
+    lead:'The library touches the ground at a single point.',
+    intro:'The oval reading room stands out among the trees, yet seems to have settled there on its own. The entrance and stair meet the ground beneath it, leaving the rest of the triangular site to the neighborhood. The park path passes right by the door. People can stop in for a book or keep walking through the park.',
     section:9,
     images:[
       ['library-entrance', 'Renderings', 'Park entrance', 'A visitor approaches the curved library wall beneath a projecting window.'],
@@ -189,14 +188,13 @@ const projects = [
       ['library-outside', 'Drawings', 'Collage / Outside', 'Dark ovals overlap a section through the trees and paths of the park.'],
       ['library-form', 'Drawings', 'Form studies / Six steps', 'Six axonometric studies follow the changes to the oval volume and the rooms crossing its edge.'],
       ['library-plan-01', 'Drawings', 'Site and ground floor', 'The oval library sits within a triangular park, with paths following its curved perimeter.'],
+      ['library-model', 'Models', 'Site model / Library and rowhouses / 1:96', 'White rooms project from the oval library toward two rows of houses along the triangular park.'],
       ['library-plan', 'Drawings', 'Reading floor plan', 'Oval reading floor crossed by rectangular rooms and stepped seating.'],
       ['library-plan-lower', 'Drawings', 'Lower level / Stacks and stair', 'Below the oval room, two short wings meet at a stair and a lift.'],
       ['library-axon', 'Drawings', 'Axonometric / Park and rowhouses', 'An aerial drawing of the library and its triangular park set between rows of houses.'],
-      ['library-reading', 'Renderings', 'Reading room', 'Readers sit on the timber steps between bookshelves in the library.'],
       ['library-section', 'Drawings', 'Section', 'Section through the park, the reading room and its stepped shelving.'],
       ['library-elevation', 'Drawings', 'Park elevation', 'Projecting rooms break the parallel lines of the curved library wall.'],
-      ['library-street', 'Drawings', 'Street elevation', 'The library follows the incline of the street beside a neighboring house.'],
-      ['library-model', 'Models', 'Site model / Library and rowhouses', 'White rooms project from the oval library toward two rows of houses along the triangular park.']
+      ['library-street', 'Drawings', 'Street elevation', 'The library follows the incline of the street beside a neighboring house.']
     ]
   },
   {
@@ -213,7 +211,7 @@ const projects = [
       ['fantova-structure', 'Drawings', 'Canopy system / Panels and frame', 'An exploded drawing separates the solar panels, support frame, shades and columns of the canopy.'],
       ['fantova-plan', 'Drawings', 'Floor plan / The approach to the court', 'A stair on the central axis leads to an oval court, with groups of rooms along either side.'],
       ['fantova-section', 'Drawings', 'Section through the central hall', 'Long section of the central hall, sunken court and roofs following the slope.'],
-      ['fantova-model', 'Models', 'Physical model / Roofs and terrain', 'A white folded roof model rests on layers of contoured board.'],
+      ['fantova-model', 'Models', 'Physical model / Roofs and terrain / approx. 1:392', 'A white folded roof model rests on layers of contoured board.'],
       ['fantova-terrace', 'Renderings', 'The terrace', 'The open terrace beneath the folded canopy.'],
       ['fantova-pool', 'Renderings', 'The pool', 'Light falls across the steps and water beneath the roof panels.'],
       ['fantova-cover', 'Models', 'Physical model / Along the colonnade', 'A low view across stepped timber contours shows the slender columns supporting the white folded canopy.']
@@ -282,6 +280,39 @@ const originalPNGs = new Set(['aau-plan-02','aau-plan-08','aau-section-a','aau-s
   'ica-plan-02','ica-plan-09','library-plan','library-section','fantova-section']);
 const originalJPGs = new Set(['aau-park','aau-court','aau-common']);
 // Non-destructive framing in source pixels for the project, archive and viewer.
+// Drawing width including margins, and nominal graphic scale span (feet).
+const drawingScales = {
+  "aau-plan-01": [ 271.360001, 40 ],
+  "aau-plan-02": [ 271.360001, 40 ],
+  "aau-plan-03": [ 271.360001, 40 ],
+  "aau-plan-08": [ 271.360001, 40 ],
+  "aau-section-a": [ 375.04, 40 ],
+  "aau-section-b": [ 375.04, 40 ],
+  "aau-section-c": [ 375.04, 40 ],
+  "aau-unit-a": [ 34.037653, 8 ],
+  "aau-unit-b": [ 34.037653, 8 ],
+  "aau-nolli": [ 1416, 200 ],
+  "ica-sections": [ 379.259259, 40 ],
+  "ica-plan-02": [ 138.666666, 40 ],
+  "ica-plan-09": [ 138.666666, 40 ],
+  "library-plan-01": [ 460.800003, 80 ],
+  "library-plan": [ 230.400001, 40 ],
+  "library-plan-lower": [ 287.999998, 40 ],
+  "library-section": [ 286.272005, 40 ],
+  "library-elevation": [ 190.847999, 40 ],
+  "library-street": [ 192, 40 ],
+  "fantova-section": [ 498.508525, 80 ],
+  "fantova-plan": [ 452.166442, 80 ],
+  "arlington-plan-01": [ 150, 20 ],
+  "arlington-plan-02": [ 150, 20 ],
+  "arlington-plan-03": [ 150, 20 ],
+  "arlington-section": [ 168, 40 ],
+  "house-plan-01": [ 129.6, 20 ],
+  "house-plan-02": [ 129.6, 20 ],
+  "house-plan-03": [ 129.6, 20 ],
+  "house-section-long": [ 122.7, 20 ],
+  "house-section-short": [ 122.7, 20 ]
+};
 const frames = {
   'aau-park': {left:1106.5, top:50.7, width:2360.4, height:2836.4}
 };
@@ -299,7 +330,7 @@ projects.forEach((p,i) => {
     const base = 'assets/' + id;
     const src = base + (originalPNGs.has(id) ? '.png' : originalJPGs.has(id) ? '.jpg' : '.webp');
     return {
-      id, type, project:p.title, projectId:p.id, caption, alt, width, height, inline, src, frame, ratio, cropStyle,
+      id, type, drawingScale:drawingScales[id], project:p.title, projectId:p.id, caption, alt, width, height, inline, src, frame, ratio, cropStyle,
       preview: inline < width ? base+'-lg.webp' : src,
       small:base+'-sm.webp'
     };

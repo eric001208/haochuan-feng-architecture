@@ -17,6 +17,7 @@
     </div>
     <div class="av-stage">
       <div class="av-sheet"></div>
+      <span class="av-scale" hidden aria-hidden="true"></span>
       <span class="av-status" role="status"></span>
     </div>
     <div class="av-tools">
@@ -50,6 +51,17 @@
     const bound = (n, limit) => Math.sign(n) * Math.min(Math.abs(n), Math.max(0, limit));
     x = bound(x, (width - w) / 2);
     y = bound(y, (height - h) / 2);
+    const legend = find('.av-scale');
+    const metric = items[index].drawingScale;
+    legend.hidden = !metric;
+    if (metric) {
+      const pxPerFoot = width / metric[0];
+      const target = Math.min(124,w*.28) / pxPerFoot;
+      const order = 10 ** Math.floor(Math.log10(target));
+      const feet = [1,2,4,5,8,10].filter(v=>v<=target/order+1e-9).pop() * order;
+      legend.style.width = (feet*pxPerFoot)+'px';
+      legend.textContent = Number(feet.toPrecision(5))+' FT';
+    }
     sheet.style.width = width + 'px';
     sheet.style.height = height + 'px';
     sheet.style.transform = `translate(${x + (w - width) / 2}px, ${y + (h - height) / 2}px)`;

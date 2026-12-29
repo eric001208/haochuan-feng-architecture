@@ -27,11 +27,11 @@ function caption(str) {
 function imageButton(im, size, eager=false) {
   return `<button class="enlarge" data-view="${im.id}" aria-label="Enlarge ${im.project}, ${im.caption}">${picture(im,size,eager)}</button>`;
 }
-// The graphic scales are part of the layout, not the original linework.
-// Widths are relative to the corresponding frame in the linked print edition.
+// Keep every scale in the same coordinate system as its drawing.
 function scale(im) {
-  if (!/^aau-(plan|section)/.test(im.id)) return '';
-  return '<span class="scale" aria-label="Graphic scale, 40 feet"><span>0</span><span>10</span><span>20</span><span>40 FT</span></span>';
+  if (!im.drawingScale || im.id==='fantova-plan') return ''; // existing printed scale
+  const [field,feet] = im.drawingScale;
+  return '<span class="scale" style="width:'+100*feet/field+'%" aria-label="Graphic scale, '+feet+' feet"><span>0</span><span>'+feet/4+'</span><span>'+feet/2+'</span><span>'+feet+' FT</span></span>';
 }
 function figure(im, size, label=im.caption, eager=false, hidden=false) {
   const ratio=im.ratio.toFixed(5);
@@ -41,7 +41,7 @@ function sectionA(im) {
   return `<figure class="cut"><div class="levels">
     ${imageButton(im,'93vw')}
     <button data-view="aau-plan-08" title="View upper apartments" aria-label="View floor plan 08">08</button>
-    <button data-view="aau-plan-02" title="View park connection" aria-label="View floor plan 02">02</button>
+    <button data-view="aau-plan-01" title="View street entrance" aria-label="View floor plan 01">01</button>
     </div><figcaption>${scale(im)}</figcaption></figure>`;
 }
 function thumb(p) {
@@ -96,7 +96,7 @@ function about() {
       <h1>Haochuan Feng</h1>
       <p class="bio-lead">I’m a Master of Architecture student at the University of Pennsylvania’s Weitzman School of Design. I earned my BFA in Interior Design at Pratt Institute.</p>
       <p>When I draw a stair, I’m interested in where the light falls and what might make someone stop halfway.</p>
-      <p>In <a href="${projectUrl(aau)}">AAU Callowhill</a>, a public stair leads from the street through a courtyard to the Rail Park. In <a href="${projectUrl(library)}">Bubble Library</a>, the steps widen into seats, with books tucked just below your knees.</p>
+      <p>In <a href="${projectUrl(aau)}">AAU Callowhill</a>, a broad stair spirals around the courtyard to the Rail Park. In <a href="${projectUrl(library)}">Bubble Library</a>, the steps widen into seats, with books tucked just below your knees.</p>
     </div>
     <section id="contact" aria-label="Contact">${rule}<h2 class="micro">Contact</h2>${emailLink()}</section>
     ${figure(image,'55vw','AAU Callowhill / Physical model, 1:96',true)}
@@ -145,7 +145,7 @@ const filters = ['All','Drawings','Models','Renderings','Photographs'];
 // Each row shares a photographic baseline while retaining the entire frame.
 const archiveRows = {
   Models:[[3,2,2],[1,4,4,2],[3],[1],[2],[2,2]],
-  Renderings:[[3,2],null,[3],[2],[3],null,[2]],
+  Renderings:[[3,2],null,[3],[1],[3],null,[2]],
   Drawings:[null,null,[3,1,2],[2,1,3,1,1,2],[2,2,1,1],[3,3,1],[2,1,1,1]]
 };
 function shelfPlates(filter,items,index) {
@@ -204,7 +204,7 @@ const readingPlates = {
   'aau-callowhill':['aau-section-a','aau-bedroom'],
   'stacked-and-packed':['charcoal-shell','charcoal-left'],
   'packaging-the-exhibition':['ica-landings','ica-stair'],
-  'bubble-library':['library-entrance','library-reading'],
+  'bubble-library':['library-entrance','library-section'],
   'fantova-nexus':['fantova-map','fantova-pool'],
   'arlington-library':['arlington-axon-02','arlington-plan-01'],
   'house-between-garden':['house-plan-01','house-plan-02'],
@@ -311,40 +311,40 @@ function showView(group,index) {
 }
 
 const chapters = [
-  ([,section,site,viaduct,profile,park,court,ground,second,third,eighth,common,bedroom,unitA,unitB,cutB,cutC,wall,tie,landing,columns,undercroft,entry,nolli])=>`<section class="spread section-study">
+  ([,section,site,railPark,profile,park,court,ground,eighth,second,third,common,bedroom,unitA,unitB,cutB,cutC,wall,tie,landing,columns,undercroft,entry,nolli])=>`<section class="spread section-study">
       ${sectionA(section)}
       <div class="pair">
-        ${note('From street to park','The viaduct runs nearly 24 feet above Callowhill Street. A broad stair climbs from the courtyard to the proposed park extension. Beneath the steps, a food court opens onto both the courtyard and the street.','Section','A')}
-        <div class="site-study">${rule}<div><span class="micro">Site model</span><p>The rail viaduct follows the west and north edges of the site.</p>
-          <button class="read-plate" data-view="${nolli.id}">${icon('fit')} Nolli plan</button></div>${views('Site model',[site,viaduct,profile],'26vw',['Overview','Viaduct','Across the park'])}</div>
+        ${note('From street to park','From Callowhill Street, people can cross the open courtyard to the residential entrance or take the broad stair up to the Rail Park. The stair spirals past the second-floor apartments to a public room on the third floor. A curved ramp connects this landing to the park.','Section','A')}
+        <div class="site-study">${rule}<div><span class="micro">Site model / 1:384</span><p>The Rail Park extension curves around the west and north sides of the site.</p>
+          <button class="read-plate" data-view="${nolli.id}">${icon('fit')} Nolli plan</button></div>${views('Site model',[site,railPark,profile],'26vw',['Overview','Rail Park','Across the Rail Park'])}</div>
       </div>
     </section>
-    <section class="spread pair outer-inner" aria-label="From the park and from the courtyard">
+    <section class="spread pair outer-inner" aria-label="From the Rail Park and from the courtyard">
       ${figure(park,'64vw')}${figure(court,'40vw')}
     </section>
-    ${comparePlans([ground,second,third,eighth],[
-      ['01','Food court','From Callowhill Street, a wide entrance leads into the oval court. The food counters turn to follow its edge beneath the public stair.'],
-      ['02','Park connection','The park path branches toward the apartments. At the edge of the court, the landing widens into a fan of steps.'],
-      ['03','Shared rooms','A long table and a row of sofas face the courtyard. The community room extends around the corner to a wall of books.'],
-      ['08','Upper apartments','Six floors above the park connection, apartments span the stair. In the end unit, the living room follows the curve of the facade.']
-    ],1)}
+    ${comparePlans([ground,eighth,second,third],[
+      ['01','An open ground floor','Food stalls line the courtyard beneath the public stair. Residents on their way home and neighbors heading to the park share this stretch of the ground floor.'],
+      ['08','Upper apartments','On the eighth floor, apartments span the stair. The partitions follow the original column grid. At the end of the wing, the living room turns with the facade.'],
+      ['02','Second-floor apartments','Apartment doors open off a corridor along one side of the courtyard. On the other side, the broad steps fan out between the columns.'],
+      ['03','The community room','The stair continues around the courtyard to the third-floor community room. From the landing, residents can look back across the court.']
+    ])}
     <section class="spread pair interiors">
-      <div>${note('A shelf to sit in','In the third-floor community room, the shelves open up in places to make room for a seat. Across the room, a low window brings light to the floor.','Shared space')}${figure(common,'44vw')}</div>
-      <div>${note('A room behind the screen','The precast panels shade the bedroom and screen it from the street. At desk height, an opening between panels frames the trees.','Private space')}${figure(bedroom,'44vw')}</div>
+      <div>${note('At a child’s eye level','In the third-floor community room, punched windows between the precast panels frame the city at different heights. One sits low enough for a child to look out from the floor.','Shared space')}${figure(common,'44vw')}</div>
+      <div>${note('Two views of the city','In the bedroom, a wide opening between panels frames the branches of a street tree. A smaller window above it catches the sky.','Private space')}${figure(bedroom,'44vw')}</div>
     </section>
     <section class="spread pair unit-studies">
-      <div>${note('A straight bay','The bedroom and living room each have a window in the same short wall. A table beside the kitchen leaves a clear path to the window.','Apartment','A')}${figure(unitA,'39vw')}</div>
-      <div>${note('Around the corner','The kitchen still has a straight wall behind it. At the other end of the room, the table and chairs turn toward the curved glass.','Apartment','B')}${figure(unitB,'39vw')}</div>
+      <div>${note('A straight bay','In the straight bay, the bedroom and living room share a short exterior wall. Each has its own window onto the city.','Apartment','A')}${figure(unitA,'39vw')}</div>
+      <div>${note('Around the corner','The bedroom and living room of the end apartment share a curved wall. Each window faces a slightly different direction.','Apartment','B')}${figure(unitB,'39vw')}</div>
     </section>
     <section class="spread cut-pair">
-      <div>${note('The rising edge','A straight line on the unfolded wall rises as it wraps around the cone. Changing the radius from 15 to 27 ft lifts the west end from 11.7 to 21.8 ft.','Section','B')}${figure(cutB,'62vw')}</div>
-      <div>${note('Across the viaduct','The deck of the viaduct runs past the lower apartments. Above it, the outer edge of the screen leans away from the park as the floors rise.','Section','C')}${figure(cutC,'62vw')}</div>
+      <div>${note('A continuous surface','A single developable surface wraps both residential wings. Its curves define the outlines of the simple blocks stacked inside, floor by floor.','Section','B')}${figure(cutB,'62vw')}</div>
+      <div>${note('Inside the curve','On the second floor, the screen passes close to the apartment windows. As it leans out over the park, the gap between the panels and the rooms grows wider.','Section','C')}${figure(cutC,'62vw')}</div>
     </section>
     <section class="spread panel-study">
       ${note('Behind the panels','A threaded rod reaches across the gap between the wall and the precast panel. One end meets the backing plate at the wall. The other fits into a channel cast into the panel.','Facade detail')}
       ${figure(wall,'35vw')}${figure(tie,'31vw')}
     </section>
-    <section class="spread final-model">${note('At the landing','At the top of the stair, the two wings pull apart. From the park path, the courtyard comes into view.')}${views('Physical model',[landing,columns,undercroft,entry],'64vw',['Physical model / 1:96','From the viaduct','Street elevation','Court entrance'])}</section>`,
+    <section class="spread final-model">${note('One surface, two wings','In the model, a row of panels turns from one wing to the other. Its lower edge follows the geodesic, lifting above the stair to open the courtyard to the Rail Park.')}${views('Physical model',[landing,columns,undercroft,entry],'64vw',['Physical model / 1:96','Rail Park / 1:96','Street elevation / 1:96','Court entrance / 1:96'])}</section>`,
   ([,closed,pull,open,shell,lift,unfold,separate,halves,left,right])=>`
     <section class="spread package-study" aria-label="Packaging study">
       ${note('A tape measure','The tape measure is used to divide the container into segments geometrically, then join those segments physically.','01 / Packaging study')}
@@ -362,7 +362,7 @@ const chapters = [
   ([,core,stack,joints,sections,stair,atrium,lower,upper,corner,landing,model])=>`
     <section class="spread joint-study" aria-label="Museum assembly">
       <div class="joint-row">
-        ${note('Between the boxes','The galleries stack around the existing core. In red, the stair follows the gaps between them and turns at each landing.','Museum')}
+        ${note('Following the stair','The gallery boxes stack around the existing core. In the last drawing, the red lines trace each flight and landing between the boxes and the outer skin.','Museum')}
         ${figure(core,'21vw','Existing core')}
         ${figure(stack,'21vw','Galleries')}
         ${figure(joints,'21vw','Stair and skin')}
@@ -371,38 +371,37 @@ const chapters = [
     <section class="spread section-study">
       ${figure(sections,'87vw')}
       <div class="pair museum">
-        <div>${note('Between galleries','The stair changes direction at each landing. From the turn, visitors can look back into the gallery they have just left.','Section','A')}${figure(stair,'26vw')}</div>
-        <div>${note('A vertical opening','A narrow opening carries daylight down through the stack. Bridges cross the void to reach the enclosed rooms.','Section','B')}${figure(atrium,'26vw')}</div>
+        <div>${note('Between galleries','The stair changes direction at each landing. From the turn, visitors can look back into the gallery they have just left. Ahead, a narrow window draws their gaze outside.','Section','A')}${figure(stair,'26vw')}</div>
+        <div>${note('One work, two views','Each box encloses a double-height gallery. At eye level, visitors can follow the movement of a dancer’s hand. From a bridge above, they can see the pattern the dancers trace across the floor.','Section','B')}${figure(atrium,'26vw')}</div>
       </div>
     </section>
     <section class="spread pair floor-plans">
-      ${plan(lower,'02','Around the core','Second floor','Visitors pass the lifts on the way into the galleries. On either side of the plan, stairs turn along the outer walls.')}
-      ${plan(upper,'09','At the upper gallery','Ninth floor','The stairs now face each other across a single tall room. The landing at the far end opens onto a terrace.')}
+      ${plan(lower,'02','Through four galleries','Second floor','On the second floor, the route passes through four enclosed galleries. A visitor might walk among the parts of an electronic sculpture, then see the whole work from a bridge.')}
+      ${plan(upper,'09','Around one gallery','Ninth floor','As the building rises, the four separate boxes gradually give way to one. By the ninth floor, the stair spirals up around a single gallery, offering a new angle on the same exhibition at each turn.')}
     </section>
     <section class="spread final-model">
-      <div>${note('The stair in elevation','Narrow openings in the side wall follow the pitch of the stairs. The cutaway shows how each landing meets the edge of a gallery.')}
+      <div>${note('A moment to breathe','In the cutaway model, narrow windows trace the rise of the stair. At the end of each circuit, the city comes back into view from a little higher up. Visitors can let their eyes rest there before entering the next gallery.')}
         <div class="details">${figure(corner,'15vw')}${figure(landing,'15vw')}</div></div>
       ${figure(model,'62vw')}
     </section>`,
-  ([,inside,outside,form,site,reading,lower,axon,interior,section,elevation,street,model])=>`
+  ([,inside,outside,form,site,model,reading,lower,axon,section,elevation,street])=>`
     <section class="spread collages">
       <div class="paired-views">${figure(inside,'30vw')}${figure(outside,'61vw')}</div>
-      <div class="study-text">${note('Drawing the edge','In the first collage, an opening in a dark room frames two readers. From the park, the same curve makes a pocket of shade along the path.','Early studies')}${figure(form,'58vw')}</div>
+      <div class="study-text">${note('A curve seen from both sides','In the first collage, an opening in a dark room frames two readers. From the park, the same curve makes a pocket of shade along the path.','Early studies')}${figure(form,'58vw')}</div>
     </section>
     ${comparePlans([site,reading,lower],[
-      ['Site','At the park entrance','The path bends around the library. It passes close to the entrance, then opens out toward the narrow end of the triangular block.'],
-      ['Reading','Inside the oval','The steps follow the wall around a flat reading floor. Narrow flights cut across them, leading to shelves and small rooms that project into the park.'],
+      ['Site','At the park entrance','The path brushes past the library door and continues across the triangular block. Neighbors can cross the park or stop on the grass without going inside.'],
+      ['Reading','Inside the oval','The curved wall shelters readers from the street. They can settle on a broad step, reach for a book and look up through one of the few windows framing the sky.'],
       ['Lower','Below the reading room','Only two short wings extend below the main room. The stair and lift meet between them. The dotted line traces the much larger floor above.']
     ])}
-    <section class="spread pair reading">
-      ${figure(axon)}
-      <div>${note('A seat among the books','Wide steps follow the curve of the room. A reader can sit on one step and reach the books shelved in the next.','Interior')}${figure(interior,'32vw')}</div>
+    <section class="spread wide library-site" aria-label="Site model">
+      ${rule}${figure(model,'min(93vw, max(455px, 68.25svh))')}
+    </section>
+    <section class="spread court-study" aria-label="Library and neighborhood">
+      ${note('A park between the rowhouses','Rowhouses line two sides of the triangle. Where the block narrows, the curve of the library pulls away from the street, leaving a stretch of grass and trees for the neighborhood.','Axonometric')}${figure(axon,'61vw')}
     </section>
     <section class="spread wide library-cuts">${rule}${figure(section,'93vw')}
       <div class="paired-views">${figure(elevation)}${figure(street)}</div>
-    </section>
-    <section class="spread wide library-site" aria-label="Site model">
-      ${rule}${figure(model,'min(93vw, max(455px, 68.25svh))')}
     </section>`,
   ([,map,geometry,structure,plan,section,model,terrace,pool,cover])=>`
     <section class="spread village-study" aria-label="La Puebla de Fantova">
@@ -496,7 +495,7 @@ function route() {
     const essay=main.querySelector('.research');
     if(essay) essay.open=state.open;
     // Bubble always opens with its site plan, including when revisiting from history.
-    if(ref!=='bubble-library' && state.floor!==undefined) main.querySelector(`button[data-floor="${state.floor}"]`)?.click();
+    if(ref!=='bubble-library' && ref!=='aau-callowhill' && state.floor!==undefined) main.querySelector(`button[data-floor="${state.floor}"]`)?.click();
     main.querySelectorAll('.views').forEach(group=>{
       const at=state.views?.[group.dataset.first];
       if(at) showView(group,at);
