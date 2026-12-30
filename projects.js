@@ -44,10 +44,10 @@ const dimensions = {
   'ica-stair': [3000, 3000, 1920],
   'ica-atrium': [3000, 3000, 1920],
   'ica-plan-02': [4800, 4800, 2304],
-  'ica-plan-09': [4800, 4800, 2304],
+  'ica-plan-07': [4800, 4800, 2304],
   'ica-corner': [3000, 2000, 1920],
-  'ica-landings': [1620, 1620, 1200],
-  'ica-model': [1536, 1024, 1360],
+  'ica-landings': [1716, 1716, 1200],
+  'ica-model': [3000, 2000, 1920],
   'library-entrance': [1536, 994, 1536],
   'library-inside': [2550, 3300, 2304],
   'library-outside': [5100, 3300, 2304],
@@ -169,10 +169,10 @@ const projects = [
       ['ica-stair', 'Renderings', 'Eighth-floor stair', 'A flight of stairs rising between a timber wall and a tall gallery.'],
       ['ica-atrium', 'Renderings', 'Looking up / The bridge', 'A view up through the opening between galleries to the bridge overhead.'],
       ['ica-plan-02', 'Drawings', 'Floor plan 02 / Through four galleries', 'The second-floor route passes through four enclosed galleries.'],
-      ['ica-plan-09', 'Drawings', 'Floor plan 09 / Around one gallery', 'On the ninth floor, the stair wraps around a single gallery.'],
+      ['ica-plan-07', 'Drawings', 'Floor plan 07 / An inward turn', 'On the seventh floor the stair turns inward, leaving room to pause along the outer wall.'],
       ['ica-corner', 'Models', 'Street corner / 1:96', 'Street view of the assembled white museum model against black.'],
-      ['ica-landings', 'Models', 'Stair and landings / 1:96', 'A narrow window follows the slope of the stair above two exposed flights and their landings.'],
-      ['ica-model', 'Models', 'Physical model / Cutaway / 1:96', 'A hand lifts away the windowed outer wall to reveal the stairs and landings beside the galleries.']
+      ['ica-landings', 'Models', 'Stair and landing / 1:96', 'A narrow window follows the slope of the stair above two exposed flights and their landings.'],
+      ['ica-model', 'Models', 'Open section model / 1:96', 'A hand lifts away the windowed outer wall to reveal the stairs and landings beside the galleries.']
     ]
   },
   {
@@ -214,7 +214,7 @@ const projects = [
       ['fantova-model', 'Models', 'Physical model / Roofs and terrain / approx. 1:392', 'A white folded roof model rests on layers of contoured board.'],
       ['fantova-terrace', 'Renderings', 'The terrace', 'The open terrace beneath the folded canopy.'],
       ['fantova-pool', 'Renderings', 'The pool', 'Light falls across the steps and water beneath the roof panels.'],
-      ['fantova-cover', 'Models', 'Physical model / Along the colonnade', 'A low view across stepped timber contours shows the slender columns supporting the white folded canopy.']
+      ['fantova-cover', 'Models', 'Physical model / Along the colonnade / approx. 1:392', 'A low view across stepped timber contours shows the slender columns supporting the white folded canopy.']
     ]
   },
   {
@@ -225,8 +225,8 @@ const projects = [
     intro:'The proposal lowers the raised garden to street level and extends the atrium down to the lowest floor. People can gather here, browse the main collection one level up, or climb to quieter study spaces at the top.',
     section:8,
     images:[
-      ['arlington-stair','Models','Model / Stair landing','Sunlight falls on the open stair beside the curved shelves in the library model.'],
-      ['arlington-model','Models','Section model / Across the atrium','A long cut through the model shows three levels of shelves and an open stair beside a tree.'],
+      ['arlington-stair','Models','Model / Stair landing / 1:96','Sunlight falls on the open stair beside the curved shelves in the library model.'],
+      ['arlington-model','Models','Section model / Across the atrium / 1:96','A long cut through the model shows three levels of shelves and an open stair beside a tree.'],
       ['arlington-axon-01','Drawings','01 / Existing library','Axonometric view of the existing branch and its raised entrance.'],
       ['arlington-axon-02','Drawings','02 / Garden level','The change in the garden level shown against the existing facade.'],
       ['arlington-axon-03','Drawings','03 / Bookcase and atrium','A cutaway reveals the bookcase and atrium within the existing walls.'],
@@ -234,8 +234,8 @@ const projects = [
       ['arlington-plan-02','Drawings','Floor 02 / Main collection','The collection and open stair meet at the edge of the atrium.'],
       ['arlington-plan-03','Drawings','Floor 03 / Study rooms','Upper plan with study tables overlooking the central space.'],
       ['arlington-section','Drawings','Section A / Library and garden','Section through the tree, open stair and bookcase in the library.'],
-      ['arlington-shelves','Models','Model / A view through the stacks','Looking past the bookcase to the stair and the landings across the atrium.'],
-      ['arlington-table','Models','Model / At the reading table','Small stools line a long table alongside the shelves, with the stair in the distance.']
+      ['arlington-shelves','Models','Model / A view through the stacks / 1:96','Looking past the bookcase to the stair and the landings across the atrium.'],
+      ['arlington-table','Models','Model / At the reading table / 1:96','Small stools line a long table alongside the shelves, with the stair in the distance.']
     ]
   },
   {
@@ -277,7 +277,7 @@ const num = n => String(n).padStart(2,'0');
 const originalPNGs = new Set(['aau-plan-02','aau-plan-08','aau-section-a','aau-section-b','ica-sections',
   'aau-nolli','aau-plan-01','aau-plan-03','aau-section-c','aau-unit-a','aau-unit-b','aau-wall','aau-detail',
   'library-plan-01','library-plan-lower','library-elevation','library-axon',
-  'ica-plan-02','ica-plan-09','library-plan','library-section','fantova-section']);
+  'ica-plan-02','ica-plan-07','library-plan','library-section','fantova-section']);
 const originalJPGs = new Set(['aau-park','aau-court','aau-common']);
 // Non-destructive framing in source pixels for the project, archive and viewer.
 // Drawing width including margins, and nominal graphic scale span (feet).
@@ -291,10 +291,12 @@ const drawingScales = {
   "aau-section-c": [ 375.04, 40 ],
   "aau-unit-a": [ 34.037653, 8 ],
   "aau-unit-b": [ 34.037653, 8 ],
+  "aau-wall": [ 28.49523815, 4 ], // A at 3/8 inch per foot, B at 1/8 inch per foot
+  "aau-detail": [ 5.87714287, 1 ],
   "aau-nolli": [ 1416, 200 ],
   "ica-sections": [ 379.259259, 40 ],
   "ica-plan-02": [ 138.666666, 40 ],
-  "ica-plan-09": [ 138.666666, 40 ],
+  "ica-plan-07": [ 138.666666, 40 ],
   "library-plan-01": [ 460.800003, 80 ],
   "library-plan": [ 230.400001, 40 ],
   "library-plan-lower": [ 287.999998, 40 ],
@@ -302,7 +304,8 @@ const drawingScales = {
   "library-elevation": [ 190.847999, 40 ],
   "library-street": [ 192, 40 ],
   "fantova-section": [ 498.508525, 80 ],
-  "fantova-plan": [ 452.166442, 80 ],
+  "fantova-map": [ 600 * 6107 / 2049, 600 ],
+  "fantova-plan": [ 452.166442, 50 ],
   "arlington-plan-01": [ 150, 20 ],
   "arlington-plan-02": [ 150, 20 ],
   "arlington-plan-03": [ 150, 20 ],
@@ -330,7 +333,9 @@ projects.forEach((p,i) => {
     const base = 'assets/' + id;
     const src = base + (originalPNGs.has(id) ? '.png' : originalJPGs.has(id) ? '.jpg' : '.webp');
     return {
-      id, type, drawingScale:drawingScales[id], project:p.title, projectId:p.id, caption, alt, width, height, inline, src, frame, ratio, cropStyle,
+      id, type, modelScale:type==='Models' ? caption.match(/(?:approx\. )?1:\d+$/)?.[0] : null,
+      version:['ica-corner','ica-landings','ica-model'].includes(id) ? '?v=17-scale' : '',
+      drawingScale:drawingScales[id], project:p.title, projectId:p.id, caption, alt, width, height, inline, src, frame, ratio, cropStyle,
       preview: inline < width ? base+'-lg.webp' : src,
       small:base+'-sm.webp'
     };

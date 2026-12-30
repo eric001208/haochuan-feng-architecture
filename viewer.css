@@ -131,9 +131,7 @@ html:has(#art-viewer[open]), html:has(#art-viewer[open]) body {
 }
 
 #art-viewer .av-scale {
-  position:absolute; pointer-events:none; right:10px; bottom:12px; color:#242424;
-  background:rgba(255,255,255,.94); text-align:right; font:11px/1.55 system-ui,sans-serif;
-  font-variant-numeric:tabular-nums; letter-spacing:.04em; box-shadow:0 0 0 5px rgba(255,255,255,.94);
+  position:absolute; pointer-events:none; left:9px; bottom:12px; color:#242424;
+  background:rgba(255,255,255,.94); box-shadow:0 0 0 6px rgba(255,255,255,.94);
 }
-#art-viewer .av-scale::after {content:'';display:block;height:5px;border:solid currentColor;border-width:0 1px 1px}
 #art-viewer .av-scale[hidden] {display:none}

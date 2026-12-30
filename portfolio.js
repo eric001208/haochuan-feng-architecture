@@ -15,34 +15,31 @@ function icon(name) {
 }
 function picture(im, size='46vw', eager=false) {
   const small = im.type==='Drawings' ? 960 : 840;
-  const sources=`${im.small} ${small}w, ${im.preview} ${im.inline}w` + (im.frame ? `, ${im.src} ${im.width}w` : '');
+  const sources=`${im.small}${im.version} ${small}w, ${im.preview}${im.version} ${im.inline}w` + (im.frame ? `, ${im.src}${im.version} ${im.width}w` : '');
   const img=`<img class="${im.id}" width="${im.width}" height="${im.height}" alt="${im.alt}"${im.frame?` style="${im.cropStyle}"`:''}
-    src="${im.preview}" srcset="${sources}" sizes="(max-width: 760px) ${im.frame?'147vw':'95vw'}, ${size}"
+    src="${im.preview}${im.version}" srcset="${sources}" sizes="(max-width: 760px) ${im.frame?'147vw':'95vw'}, ${size}"
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false">`;
   return im.frame ? `<span class="print-frame" style="aspect-ratio:${im.ratio}">${img}</span>` : img;
 }
-function caption(str) {
+function caption(str,im) {
+  if(im?.modelScale && !str.includes(im.modelScale)) str+=' / '+im.modelScale;
+  str=str.replace(/(?:approx\. )?1:\d+$/,v=>'<span class="model-ratio">'+v+'</span>');
   return `<span class="caption">${str.replaceAll(' / ', '<span class="slash"> / </span>')}</span>`;
 }
 function imageButton(im, size, eager=false) {
   return `<button class="enlarge" data-view="${im.id}" aria-label="Enlarge ${im.project}, ${im.caption}">${picture(im,size,eager)}</button>`;
 }
-// Keep every scale in the same coordinate system as its drawing.
-function scale(im) {
-  if (!im.drawingScale || im.id==='fantova-plan') return ''; // existing printed scale
-  const [field,feet] = im.drawingScale;
-  return '<span class="scale" style="width:'+100*feet/field+'%" aria-label="Graphic scale, '+feet+' feet"><span>0</span><span>'+feet/4+'</span><span>'+feet/2+'</span><span>'+feet+' FT</span></span>';
-}
-function figure(im, size, label=im.caption, eager=false, hidden=false) {
+const scale=drawingBars.template;
+function figure(im, size, label=im.caption, eager=false, hidden=false, withBar=true) {
   const ratio=im.ratio.toFixed(5);
-  return `<figure data-medium="${im.type}" style="--ratio:${ratio}"${hidden?' hidden':''}>${imageButton(im,size,eager)}<figcaption>${caption(label)}${scale(im)}</figcaption></figure>`;
+  return `<figure data-medium="${im.type}" style="--ratio:${ratio}"${hidden?' hidden':''}>${imageButton(im,size,eager)}<figcaption>${caption(label,im)}${withBar?scale(im):''}</figcaption></figure>`;
 }
 function sectionA(im) {
   return `<figure class="cut"><div class="levels">
     ${imageButton(im,'93vw')}
     <button data-view="aau-plan-08" title="View upper apartments" aria-label="View floor plan 08">08</button>
     <button data-view="aau-plan-01" title="View street entrance" aria-label="View floor plan 01">01</button>
-    </div><figcaption>${scale(im)}</figcaption></figure>`;
+    </div></figure>`;
 }
 function thumb(p) {
   return `<img src="assets/${p.images[0].id}-thumb.webp" alt="" draggable="false">`;
@@ -121,7 +118,7 @@ function feature(i, replace=false) {
     </div>
     <button class="diagram" data-view="${section.id}" aria-label="Enlarge ${section.caption}">
       <span class="trace">${picture(section,'29vw',true)}</span>
-      <span class="credit">${caption(section.caption)}${icon('fit')}</span>
+      <span class="credit">${caption(section.caption)}${icon('fit')}</span>${scale(section)}
     </button>
     <a class="hero" href="${projectUrl(p)}" aria-label="View ${p.title}">${picture(hero,'61vw',true)}</a>
     <div class="hero-credit">
@@ -131,13 +128,16 @@ function feature(i, replace=false) {
   main.querySelectorAll('[data-slide]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.slide === selected)));
   if(replace) history.replaceState(null,'',backToWork(selected));
 }
+function indexRatio(im) {
+  return im.modelScale ? '<span class="micro index-ratio">'+im.modelScale+'</span>' : '';
+}
 function projectIndex() {
   return `<section class="index"><div class="collection-title"><h1>Project Index</h1><span class="micro">01 &nbsp;–&nbsp; ${num(projects.length)}</span></div>
     ${projects.map(p=>`<a class="listing" href="${projectUrl(p)}">${rule}
       <span class="list-num">${p.number}</span>
       <div class="list-copy"><h2>${p.title}</h2><p>${p.program}</p><p>${[p.site,p.term].filter(Boolean).join(' &nbsp; / &nbsp; ')}</p></div>
-      <div class="list-drawing">${picture(p.images[p.section],'24vw')}</div>
-      <div class="list-cover">${picture(p.images[0],'23vw')}</div>
+      <div class="list-drawing">${picture(p.images[p.section],'24vw')}${scale(p.images[p.section])}${indexRatio(p.images[p.section])}</div>
+      <div class="list-cover">${picture(p.images[0],'23vw')}${indexRatio(p.images[0])}</div>
       ${icon('open')}</a>`).join('')}
   </section>`;
 }
@@ -252,15 +252,15 @@ function project(i) {
   </article>`;
 }
 
-function note(title,copy,kind='',mark='') {
+function note(title,copy,kind='',mark='',drawing) {
   return `<div class="note">${rule}${mark?`<span class="mark">${mark}</span>`:''}
-    <div>${kind?`<span class="micro">${kind}</span>`:''}<h2>${title}</h2><p>${copy}</p></div>
+    <div>${kind?`<span class="micro">${kind}</span>`:''}<h2>${title}</h2><p>${copy}</p>${scale(drawing)}</div>
     </div>`;
 }
 function plan(im,n,title,captionText,copy) {
   return `<div class="plan"><div class="plan-head"><span class="mark">${n}</span>
       <div><span class="micro">Floor plan</span><h2>${title}</h2></div></div>
-      ${rule}${figure(im,'41vw',captionText)}<p>${copy}</p></div>`;
+      ${rule}${figure(im,'41vw',captionText,false,false,false)}<p>${copy}</p>${scale(im)}</div>`;
 }
 function comparePlans(plans,descriptions,initial=0) {
   if(descriptions){
@@ -270,8 +270,8 @@ function comparePlans(plans,descriptions,initial=0) {
         ${plans.map((im,n)=>`<button data-floor="${n}" aria-label="${im.caption}" aria-pressed="${n===initial}">${descriptions[n][0]}</button>`).join('')}
         </div>
       </div>
-      <div class="plan-stage" aria-live="polite">${plans.map((im,n)=>figure(im,'60vw',im.caption,false,n!==initial)).join('')}</div>
-      <div class="floor-copy" aria-live="polite">${descriptions.map(([,title,body],n)=>`<div${n===initial?'':' hidden'}><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
+      <div class="plan-stage" aria-live="polite">${plans.map((im,n)=>figure(im,'60vw',im.caption,false,n!==initial,false)).join('')}</div>
+      <div class="floor-copy" aria-live="polite">${descriptions.map(([,title,body],n)=>`<div${n===initial?'':' hidden'}><h3>${title}</h3><p>${body}</p>${scale(plans[n])}</div>`).join('')}</div>
     </section>`;
   }
   return `<section class="spread floor-study">${rule}
@@ -314,8 +314,8 @@ const chapters = [
   ([,section,site,railPark,profile,park,court,ground,eighth,second,third,common,bedroom,unitA,unitB,cutB,cutC,wall,tie,landing,columns,undercroft,entry,nolli])=>`<section class="spread section-study">
       ${sectionA(section)}
       <div class="pair">
-        ${note('From street to park','From Callowhill Street, people can cross the open courtyard to the residential entrance or take the broad stair up to the Rail Park. The stair spirals past the second-floor apartments to a public room on the third floor. A curved ramp connects this landing to the park.','Section','A')}
-        <div class="site-study">${rule}<div><span class="micro">Site model / 1:384</span><p>The Rail Park extension curves around the west and north sides of the site.</p>
+        ${note('From street to park','From Callowhill Street, people can cross the open courtyard to the residential entrance or take the broad stair up to the Rail Park. The stair spirals past the second-floor apartments to a public room on the third floor. A curved ramp connects this landing to the park.','Section','A',section)}
+        <div class="site-study">${rule}<div><span class="micro">Site model</span><p>The Rail Park extension curves around the west and north sides of the site.</p>
           <button class="read-plate" data-view="${nolli.id}">${icon('fit')} Nolli plan</button></div>${views('Site model',[site,railPark,profile],'26vw',['Overview','Rail Park','Across the Rail Park'])}</div>
       </div>
     </section>
@@ -369,15 +369,15 @@ const chapters = [
       </div>
     </section>
     <section class="spread section-study">
-      ${figure(sections,'87vw')}
+      ${figure(sections,'87vw',sections.caption,false,false,false)}
       <div class="pair museum">
-        <div>${note('Between galleries','The stair changes direction at each landing. From the turn, visitors can look back into the gallery they have just left. Ahead, a narrow window draws their gaze outside.','Section','A')}${figure(stair,'26vw')}</div>
-        <div>${note('One work, two views','Each box encloses a double-height gallery. At eye level, visitors can follow the movement of a dancer’s hand. From a bridge above, they can see the pattern the dancers trace across the floor.','Section','B')}${figure(atrium,'26vw')}</div>
+        <div>${note('Between galleries','The stair changes direction at each landing. From the turn, visitors can look back into the gallery they have just left. Ahead, a narrow window draws their gaze outside.','Section','A',sections)}${figure(stair,'26vw')}</div>
+        <div>${note('One work, two views','Each box encloses a double-height gallery. At eye level, visitors can follow the movement of a dancer’s hand. From a bridge above, they can see the pattern the dancers trace across the floor.','Section','B',sections)}${figure(atrium,'26vw')}</div>
       </div>
     </section>
     <section class="spread pair floor-plans">
       ${plan(lower,'02','Through four galleries','Second floor','On the second floor, the route passes through four enclosed galleries. A visitor might walk among the parts of an electronic sculpture, then see the whole work from a bridge.')}
-      ${plan(upper,'09','Around one gallery','Ninth floor','As the building rises, the four separate boxes gradually give way to one. By the ninth floor, the stair spirals up around a single gallery, offering a new angle on the same exhibition at each turn.')}
+      ${plan(upper,'07','An inward turn','Seventh floor','On the seventh floor, the stair turns inward, leaving space to pause along the outer wall. Above, each turn brings the same gallery into view from a different angle.')}
     </section>
     <section class="spread final-model">
       <div>${note('A moment to breathe','In the cutaway model, narrow windows trace the rise of the stair. At the end of each circuit, the city comes back into view from a little higher up. Visitors can let their eyes rest there before entering the next gallery.')}
@@ -489,6 +489,7 @@ function route() {
   navigation.querySelector('[data-page="works"]').href=backToWork(selected);
   document.title=title==='Selected Works'?'Haochuan Feng Architecture':title+' — Haochuan Feng Architecture';
   document.body.dataset.mode=mode;
+  drawingBars.bind(main);
   main.focus({preventScroll:true});
   const state=history.state;
   if(state?.page===location.hash) {
@@ -519,6 +520,7 @@ document.addEventListener('click',e=>{
 });
 function selectProject(i) {
   feature(i,true);
+  drawingBars.bind(main);
   navigation.querySelector('[data-page="works"]').href=backToWork(selected);
 }
 

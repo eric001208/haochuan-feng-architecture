@@ -17,7 +17,7 @@
     </div>
     <div class="av-stage">
       <div class="av-sheet"></div>
-      <span class="av-scale" hidden aria-hidden="true"></span>
+      <span class="av-scale" hidden></span>
       <span class="av-status" role="status"></span>
     </div>
     <div class="av-tools">
@@ -54,14 +54,7 @@
     const legend = find('.av-scale');
     const metric = items[index].drawingScale;
     legend.hidden = !metric;
-    if (metric) {
-      const pxPerFoot = width / metric[0];
-      const target = Math.min(124,w*.28) / pxPerFoot;
-      const order = 10 ** Math.floor(Math.log10(target));
-      const feet = [1,2,4,5,8,10].filter(v=>v<=target/order+1e-9).pop() * order;
-      legend.style.width = (feet*pxPerFoot)+'px';
-      legend.textContent = Number(feet.toPrecision(5))+' FT';
-    }
+    if(metric) drawingBars.render(legend,items[index],width,Math.min(156,w*.45));
     sheet.style.width = width + 'px';
     sheet.style.height = height + 'px';
     sheet.style.transform = `translate(${x + (w - width) / 2}px, ${y + (h - height) / 2}px)`;
@@ -124,7 +117,7 @@
       const small = new Image();
       small.style.cssText = item.cropStyle;
       small.alt = item.alt;
-      small.src = item.preview;
+      small.src = item.preview + item.version;
       sheet.append(small);
     }
     resize();
@@ -140,7 +133,7 @@
       if (full !== activeImage) return;
       status.textContent = preview ? 'Full resolution unavailable' : 'Image unavailable';
     };
-    full.src = item.src;
+    full.src = item.src + item.version;
   }
 
   function open(list, n = 0) {

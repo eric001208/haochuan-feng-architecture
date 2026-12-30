@@ -38,8 +38,6 @@ img[src*="assets/aau-plan-"] {
 .annotated .floor-copy { margin-top:clamp(40px,5.6vw,120px) }
 .floor-copy h3 { font:350 clamp(21px,1.78vw,39px)/1.12 var(--display); letter-spacing:-.024em; margin:0 }
 .floor-copy p { color:#41413e; margin-top:1em; max-width:25em }
-.annotated .scale { width:14.74% }
-.cut-pair .scale { width:10.6655% }
 .site-study .read-plate { margin-top:1em }
 /* Full frames for the counterviews, rooms and drawings. */
 .outer-inner { margin-inline:6.2%; gap:clamp(24px,2.6vw,56px) }
