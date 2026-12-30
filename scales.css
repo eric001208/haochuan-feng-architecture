@@ -28,8 +28,10 @@ figcaption .scale-block,.diagram .scale-block { margin-top:13px; width:auto; mar
   .views:not(.paired) .view-controls { position:static; height:42px }
 }
 @media (min-width:761px) {
-  .diagram:has(.scale-block) { grid-template-rows:minmax(0,1fr) var(--capt) auto }
-  .diagram .trace:has(.aau-section-a) { align-items:center }
+  /* Reserve the ruler in the gap above the filmstrip, preserving the image baseline. */
+  .diagram:has(.scale-block) { grid-template-rows:minmax(0,1fr) var(--capt) 18px; margin-bottom:-18px }
+  .diagram .scale-block { align-self:start; margin-top:-5px }
+  .showcase + .strip { margin-top:max(38px,var(--strip-gap)) }
 }
 @media (max-width:760px) {
   .plates figcaption { font-size:9px }
